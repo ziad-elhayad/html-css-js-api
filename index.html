@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie App</title>
+    
+    <link rel="stylesheet" href="./Css/bootstrap.min.css">
+    <link rel="stylesheet" href="./Css/all.min.css">
+    <link rel="stylesheet" href="./Css/style.css">
+</head>
+<body class="text-white">
+    <!-- Toggle Sidebar Container -->
+    <div class="toggle-sidebar-container d-flex flex-column align-items-center justify-content-between" id="toggleSidebarContainer">
+        <!-- Top Icons -->
+        <div class="d-flex flex-column gap-3 mt-3">
+            <div class="sidebar-icon">
+                <i class="fas fa-door-open"></i>
+            </div>
+        </div>
+
+        <!-- Middle Toggle Button -->
+        <button class="btn toggle-sidebar p-2" id="toggleSidebar">
+            <i class="fas fa-bars toggle-icon" id="toggleIcon"></i>
+        </button>
+
+        <!-- Bottom Icons -->
+        <div class="d-flex flex-column gap-3 mb-3">
+            <div class="sidebar-icon">
+                <i class="fas fa-globe"></i>
+            </div>
+            <div class="sidebar-icon">
+                <i class="fas fa-share-nodes"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar bg-black" id="sidebar">
+        <div class="d-flex flex-column h-100 py-5">
+            <ul class="list-unstyled flex-grow-1 m-0 p-0">
+                <li>
+                    <a href="#" class="d-block text-decoration-none active" data-category="trending">
+                        Now playing
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="d-block text-decoration-none" data-category="popular">
+                        Popular
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="d-block text-decoration-none" data-category="top_rated">
+                        Top Rated
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="d-block text-decoration-none" data-category="trending">
+                        Trending
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="d-block text-decoration-none" data-category="upcoming">
+                        Upcoming
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="d-block text-decoration-none" data-category="contact">
+                        Contact Us
+                    </a>
+                </li>
+            </ul>
+            <div class="px-4 pt-4 border-top border-secondary">
+                <div class="d-flex gap-4 mb-4">
+                    <a href="#" class="text-secondary text-decoration-none">
+                        <i class="fab fa-facebook-f fs-5"></i>
+                    </a>
+                    <a href="#" class="text-secondary text-decoration-none">
+                        <i class="fab fa-twitter fs-5"></i>
+                    </a>
+                    <a href="#" class="text-secondary text-decoration-none">
+                        <i class="fas fa-globe fs-5"></i>
+                    </a>
+                </div>
+                <div class="text-secondary small">
+                    Copyright © 2022 All Rights Reserved.<br>
+                    Created by <a href="https://github.com/Develekko" target="_blank" class="text-warning text-decoration-none">Housam Ramadan</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+    <!-- Search Section -->
+    <div class="search py-4 mt-5" id="searchSection">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <input type="text" class="form-control form-control-lg search-input" id="searchInput" placeholder="Search for movies...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movies Container -->
+    <div class="py-5 bg-black" id="moviesSection" >
+        <div class="container">
+            <div class="row g-4" id="moviesContainer">
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-warning" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <p class="mt-3">Loading movies...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="bg-black py-5" id="contactSection">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h2 class="display-4 fw-light mb-5">Contact US</h2>
+                    <form id="contactForm" novalidate>
+                        <!-- Row 1: Name & Email -->
+                        <div class="row g-5 mb-5">
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="text" class="form-control form-control-custom" id="name" placeholder="Enter Your Name" required>
+                                    <div class="invalid-feedback position-absolute">Name is required</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="email" class="form-control form-control-custom" id="email" placeholder="Enter Your Email" required>
+                                    <div class="invalid-feedback position-absolute">Valid email is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Phone & Age -->
+                        <div class="row g-5 mb-5">
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="tel" class="form-control form-control-custom" id="phone" placeholder="Enter Your Phone" required>
+                                    <div class="invalid-feedback position-absolute">Valid phone is required</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="number" class="form-control form-control-custom" id="age" placeholder="Enter Your Age" required>
+                                    <div class="invalid-feedback position-absolute">Valid age is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Password & Re-Enter Password -->
+                        <div class="row g-5 mb-5">
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="password" class="form-control form-control-custom" id="password" placeholder="Enter Your Password" required>
+                                    <div class="invalid-feedback position-absolute">Password is required (min 6 chars)</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group position-relative">
+                                    <input type="password" class="form-control form-control-custom" id="repassword" placeholder="ReEnter Password" required>
+                                    <div class="invalid-feedback position-absolute">Passwords must match</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-outline-light px-5 py-3 mt-3">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center py-4 mt-5 border-top border-secondary">
+        <div class="container">
+            <p class="mb-1 text-secondary">Copyright © 2024 All Rights Reserved.</p>
+            <p class="mb-0 text-secondary">Created by <a href="https://github.com/Develekko" target="_blank" class="text-warning text-decoration-none">Housam Ramadan</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="./JS/bootstrap.bundle.min.js"></script>
+    <script src="./JS/main.js"></script>
+</body>
+</html>
